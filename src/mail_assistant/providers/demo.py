@@ -23,5 +23,6 @@ class DemoProvider:
                 text,
                 flags=re.IGNORECASE,
             )
-            return "\n".join(f"- {item.strip()}" for item in matches if item.strip()) or "- No clear action items detected."
+            action_items = [f"- {item.strip()}" for item in matches if item.strip()]
+            return "\n".join(action_items) or "- No clear action items detected."
         return text[:600]
